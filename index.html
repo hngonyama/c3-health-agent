@@ -2,173 +2,208 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1a2e">
-<title>C3 · Cool, Calm &amp; Collected</title>
+<title>C³ · Cool, Calm &amp; Collected</title>
 <link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;C3 Health&quot;,&quot;short_name&quot;:&quot;C3&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0b1a2e&quot;,&quot;theme_color&quot;:&quot;#0b1a2e&quot;}">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --bg:#0b1a2e;--surface:#0f2236;--surface2:#162d45;--surface3:#1e3a56;
-  --teal:#4ecdc4;--violet:#7c6af7;--ice:#e8f4f8;
-  --text:#e8f4f8;--text2:#8aacc0;--text3:#4a6a82;
-  --green:#4ade80;--amber:#fbbf24;--red:#f87171;--blue:#60a5fa;
-  --border:rgba(78,205,196,0.12);--radius:16px;
-  --danger-bg:rgba(248,113,113,.1);--danger-border:rgba(248,113,113,.25);
-  --warn-bg:rgba(251,191,36,.1);--warn-border:rgba(251,191,36,.25);
-  --info-bg:rgba(96,165,250,.1);--info-border:rgba(96,165,250,.25);
-  --success-bg:rgba(74,222,128,.1);--success-border:rgba(74,222,128,.25);
+  --navy:#0b1a2e;--blue:#185FA5;--teal:#4ecdc4;--violet:#7c6af7;--ice:#e8f4f8;
+  --bg:#f5f8fb;--card:#f0f4f8;--card2:#e7eef6;--border:#e2eaf2;--border2:#dbe5ef;
+  --text:#0b1a2e;--text2:#6a8aaa;--text3:#9ab0c4;
+  --green:#15803d;--amber:#a16207;--red:#b91c1c;
+  --radius:16px;
 }
 html,body{height:100%;overflow:hidden}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
-
-/* ── Layout ── */
-.app{height:100dvh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;position:relative}
-.header{padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;border-bottom:1px solid var(--border)}
-.header-brand{display:flex;align-items:center;gap:10px}
-.logo-ring{width:36px;height:36px;flex-shrink:0}
-.brand-text h1{font-size:20px;font-weight:200;letter-spacing:6px;color:var(--ice)}
-.brand-text h1 span{font-weight:600;color:var(--teal)}
-.brand-text p{font-size:10px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-top:1px}
-.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-.date-label{font-size:11px;color:var(--text3)}
-.greeting{font-size:12px;color:var(--text2)}
-
-.screens{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:80px}
-.screen{display:none;padding:16px 16px 8px;animation:fadeUp .25s ease}
+body{font-family:'Outfit',sans-serif;background:var(--navy);color:var(--text);font-size:14px;line-height:1.5}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;position:relative;background:var(--bg)}
+/* Header */
+.header{padding:12px 18px 10px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:var(--navy)}
+.brand{display:flex;align-items:center;gap:9px}
+.brand .lmark{width:34px;height:36px;flex-shrink:0}
+.brand h1{font-size:18px;font-weight:200;letter-spacing:5px;color:var(--ice)}
+.brand h1 sup{font-weight:600;color:var(--teal);font-size:11px}
+.brand p{font-size:9px;letter-spacing:2px;color:#4a6a82;text-transform:uppercase;margin-top:1px}
+.hdr-right{display:flex;align-items:center;gap:12px}
+.hdr-meta{text-align:right}
+.hdr-meta .dt{font-size:10px;color:#4a6a82}
+.hdr-meta .gr{font-size:11px;color:#8aacc0}
+.gear{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.gear svg{width:17px;height:17px;stroke:#8aacc0;stroke-width:1.8}
+/* Screens */
+.screens{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:80px;scrollbar-width:none}
+.screens::-webkit-scrollbar{display:none}
+.screen{display:none;padding:14px 14px 0;animation:fu .22s ease}
 .screen.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-/* ── Tab bar ── */
-.tabbar{position:absolute;bottom:0;left:0;right:0;background:rgba(11,26,46,.97);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;padding:8px 0 max(12px,env(safe-area-inset-bottom));z-index:100}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;transition:all .18s;border:none;background:none;color:var(--text3)}
-.tab svg{width:22px;height:22px;stroke-width:1.8;transition:all .18s}
-.tab span{font-size:10px;font-weight:500;font-family:'Outfit',sans-serif;transition:all .18s}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px}
+.clbl{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.slbl{font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin:14px 0 8px}
+/* Banner */
+.banner{background:linear-gradient(135deg,#0b1a2e,#185FA5);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;color:var(--ice);position:relative;overflow:hidden}
+.banner::after{content:'';position:absolute;right:-20px;top:-20px;width:90px;height:90px;border-radius:50%;background:rgba(78,205,196,.12)}
+.banner .b-greet{font-size:13px;font-weight:500;margin-bottom:3px;position:relative;z-index:1}
+.banner .b-sub{font-size:11px;color:#9ab8d0;line-height:1.5;position:relative;z-index:1}
+.banner .b-stats{display:flex;gap:18px;margin-top:10px;position:relative;z-index:1}
+.banner .b-stat .v{font-size:17px;font-weight:600}
+.banner .b-stat .l{font-size:9px;color:#9ab8d0;text-transform:uppercase;letter-spacing:.5px}
+/* Ring */
+.ring-row{display:flex;align-items:center;gap:16px}
+.ring-num{font-size:36px;font-weight:600;letter-spacing:-1.5px;color:var(--navy);line-height:1}
+.ring-unit{font-size:11px;color:var(--text2);margin-top:2px}
+.ring-goal{font-size:10px;color:var(--text3);margin-top:3px}
+.ring-rem{font-size:11px;font-weight:500;margin-top:4px}
+.macros{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.mac{background:var(--card2);border-radius:10px;padding:9px 6px;text-align:center}
+.mac .v{font-size:17px;font-weight:600;line-height:1}
+.mac .l{font-size:9px;color:var(--text2);margin-top:3px}
+/* Water */
+.water-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.water-amt{font-size:22px;font-weight:600;color:var(--blue)}
+.water-amt span{font-size:12px;color:var(--text3);font-weight:400}
+.water-goal{font-size:11px;color:var(--text2)}
+.glasses{display:flex;gap:6px;flex-wrap:wrap}
+.glass{width:30px;height:38px;border-radius:4px 4px 7px 7px;border:2px solid #c4d4e2;cursor:pointer;position:relative;overflow:hidden;transition:all .18s;background:var(--card2)}
+.glass .fill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,#4ecdc4,#185FA5);transition:height .3s ease;height:0}
+.glass.full{border-color:var(--blue)}
+.glass.full .fill{height:100%}
+.water-row{display:flex;gap:8px;margin-top:12px}
+.water-btn{flex:1;padding:9px;border-radius:9px;border:1px solid #c4d4e2;background:var(--card2);color:var(--blue);font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;cursor:pointer}
+.water-btn:active{background:#d4e2ee}
+/* Activity strip */
+.act-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act-box{background:var(--card2);border-radius:12px;padding:10px 12px}
+.act-box .n{font-size:22px;font-weight:600;letter-spacing:-0.5px;line-height:1;color:var(--navy)}
+.act-box .l{font-size:10px;color:var(--text2);margin-top:3px}
+.prog-track{height:6px;background:var(--border2);border-radius:3px;overflow:hidden;margin:10px 0 4px}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#185FA5,#0b1a2e)}
+.prog-lbl{font-size:10px;color:var(--text3)}
+/* Meals */
+.meal{background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.meal-em{width:36px;height:36px;border-radius:9px;background:#d4e2ee;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.meal-info{flex:1;min-width:0}
+.meal-info h4{font-size:13px;font-weight:500;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meal-info p{font-size:10px;color:var(--text2);margin-top:1px}
+.meal-cal{font-size:14px;font-weight:600;color:var(--navy);flex-shrink:0}
+.rpill{display:inline-block;padding:2px 6px;border-radius:20px;font-size:9px;font-weight:600;margin-top:3px}
+.rLow{background:rgba(21,128,61,.1);color:#15803d}
+.rMedium{background:rgba(161,98,7,.1);color:#a16207}
+.rHigh{background:rgba(185,28,28,.1);color:#b91c1c}
+/* Meds grid */
+.med-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.med-card{background:var(--card2);border:2px solid var(--border2);border-radius:12px;padding:11px;cursor:pointer;transition:all .18s;position:relative}
+.med-card.taken{border-color:var(--green);background:rgba(21,128,61,.06)}
+.med-card h4{font-size:11px;font-weight:600;color:var(--navy);line-height:1.3}
+.med-card .dose{font-size:10px;color:var(--text2);margin-top:2px}
+.med-card .mtime{font-size:9px;color:var(--text3);margin-top:5px}
+.mchk{position:absolute;top:7px;right:7px;width:14px;height:14px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .18s}
+.med-card.taken .mchk{opacity:1}
+/* Stats */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.stat .n{font-size:22px;font-weight:600;margin:3px 0 2px;line-height:1}
+.stat .l{font-size:10px;color:var(--text2)}
+.stat .s{font-size:10px;color:var(--text3);margin-top:2px}
+/* Bar chart */
+.bar-row{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.bar-day{font-size:10px;color:var(--text2);width:22px;flex-shrink:0}
+.bar-track{flex:1;height:16px;background:var(--card2);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#185FA5,#0b1a2e);transition:width .6s ease}
+.bar-fill.over{background:linear-gradient(90deg,#b91c1c,#a16207)}
+.bar-val{font-size:10px;color:var(--text2);width:36px;text-align:right;flex-shrink:0}
+/* Advice */
+.adv{background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:10px;display:flex;gap:8px;margin-bottom:7px}
+.adv-ic{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.adv p{font-size:11px;line-height:1.5;color:#1e3a56}
+.adv .tag{font-size:9px;margin-top:3px;font-weight:600;letter-spacing:.3px}
+/* Flags */
+.flag{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:9px;margin-top:6px;font-size:11px;line-height:1.5}
+.fd{background:rgba(185,28,28,.07);border:1px solid rgba(185,28,28,.18);color:#b91c1c}
+.fw{background:rgba(161,98,7,.07);border:1px solid rgba(161,98,7,.18);color:#92400e}
+.fi{background:rgba(24,95,165,.07);border:1px solid rgba(24,95,165,.18);color:#185FA5}
+.fs{background:rgba(21,128,61,.07);border:1px solid rgba(21,128,61,.18);color:#15803d}
+/* Med detail */
+.mdc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-bottom:9px}
+.mdc-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.mdc-ic{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.mdc-head h3{font-size:13px;font-weight:600;color:var(--navy);line-height:1.3}
+.mdc-head .cls{font-size:10px;color:var(--text2);margin-top:2px}
+.mdr{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border);font-size:11px}
+.mdr .lbl{color:var(--text2)}
+.mdr .val{font-weight:500;text-align:right;max-width:56%;color:var(--navy)}
+/* Steps */
+.steps-hero{text-align:center;padding:10px 0 6px}
+.steps-n{font-size:52px;font-weight:600;letter-spacing:-2px;color:var(--blue);line-height:1}
+.steps-s{font-size:11px;color:var(--text2);margin-top:3px}
+.steps-row{display:flex;gap:7px;margin-top:12px}
+.steps-row input{flex:1;background:var(--card2);border:1px solid #c4d4e2;border-radius:9px;padding:10px 12px;color:var(--navy);font-size:15px;font-family:'Outfit',sans-serif;outline:none}
+.steps-row input:focus{border-color:var(--blue)}
+.steps-btn{width:42px;height:42px;border-radius:9px;background:var(--navy);border:none;color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.ex-item{background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.ex-item .nm{font-size:13px;font-weight:500;color:var(--navy)}
+.ex-item .mt{font-size:10px;color:var(--text2);margin-top:2px}
+.ex-item .cal{font-size:12px;color:var(--green);font-weight:500}
+.voice-b{width:100%;display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid #c4d4e2;border-radius:11px;padding:12px 14px;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--text2);font-size:13px;transition:all .18s}
+.voice-b.rec{border-color:var(--red);background:rgba(185,28,28,.04);animation:pulse 1.1s infinite}
+.vdot{width:10px;height:10px;border-radius:50%;background:#c4d4e2;flex-shrink:0;transition:background .18s}
+.voice-b.rec .vdot{background:var(--red)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(185,28,28,.2)}50%{box-shadow:0 0 0 7px rgba(185,28,28,0)}}
+.empty{color:var(--text3);font-size:12px;text-align:center;padding:16px 0}
+/* Profile */
+.prow{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border);font-size:12px}
+.prow .lbl{color:var(--text2)}
+.prow .val{font-weight:500;color:var(--navy)}
+.bmi-t{height:7px;background:var(--border2);border-radius:4px;position:relative;margin:8px 0 4px;overflow:visible}
+.bmi-g{position:absolute;inset:0;border-radius:4px;background:linear-gradient(to right,#60a5fa 0%,#4ade80 30%,#fbbf24 60%,#f87171 100%)}
+.bmi-pin{position:absolute;top:-3px;width:3px;height:13px;border-radius:2px;background:var(--navy);transform:translateX(-50%)}
+/* Settings */
+.set-group{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:4px 14px;margin-bottom:10px}
+.set-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--border);font-size:13px}
+.set-row:first-child{border-top:none}
+.set-row .sl{color:var(--navy);font-weight:500}
+.set-row .sl .sub{font-size:11px;color:var(--text3);font-weight:400;margin-top:1px}
+.set-row .sv{font-size:13px;color:var(--text2)}
+.set-row .chev{color:#c4d4e2;font-size:16px;cursor:pointer}
+.toggle{width:40px;height:23px;border-radius:12px;background:#c4d4e2;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--blue)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.toggle.on::after{transform:translateX(17px)}
+/* Streak */
+.streak-row{display:flex;gap:4px;margin-top:8px}
+.sd{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600}
+.sd-y{background:rgba(21,128,61,.12);color:#15803d}
+.sd-n{background:var(--card2);color:var(--text3)}
+/* Interactions */
+.irow{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid var(--border);font-size:11px}
+.idot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.ifood{font-weight:500;min-width:110px;color:var(--navy)}
+.ireason{color:var(--text2);font-size:10px}
+/* Tab bar - navy */
+.tabbar{position:absolute;bottom:0;left:0;right:0;background:var(--navy);border-top:1px solid #1a3a5c;display:flex;padding:8px 0 max(12px,env(safe-area-inset-bottom));z-index:100}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:3px 0;border:none;background:none;color:#4a6a82;transition:color .18s;font-family:'Outfit',sans-serif}
+.tab svg{width:21px;height:21px;stroke-width:1.8;transition:stroke .18s}
+.tab span{font-size:9px;font-weight:500}
 .tab.active{color:var(--teal)}
 .tab.active svg{stroke:var(--teal)}
-
-/* ── FAB ── */
-.fab{position:absolute;bottom:76px;right:16px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--violet));border:none;color:white;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:99;transition:transform .2s;box-shadow:0 0 0 6px rgba(78,205,196,.1)}
-.fab:active{transform:scale(.93)}
-
-/* ── Cards ── */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
-.card-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
-.section-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin:16px 0 8px}
-
-/* ── Calorie ring ── */
-.ring-wrap{display:flex;align-items:center;gap:18px;padding:4px 0}
-.ring-svg{width:96px;height:96px;flex-shrink:0}
-.ring-info h2{font-size:34px;font-weight:600;letter-spacing:-1.5px;line-height:1}
-.ring-info .unit{font-size:12px;color:var(--text2);margin-top:2px}
-.ring-info .goal{font-size:11px;color:var(--text3);margin-top:4px}
-.ring-info .remaining{font-size:12px;margin-top:4px;font-weight:500}
-.macros{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.macro{background:var(--surface2);border-radius:10px;padding:10px 8px;text-align:center}
-.macro .val{font-size:18px;font-weight:600;line-height:1}
-.macro .lbl{font-size:10px;color:var(--text2);margin-top:3px}
-
-/* ── Meals ── */
-.meal-item{background:var(--surface2);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.meal-emoji{width:40px;height:40px;border-radius:10px;background:var(--surface3);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.meal-info{flex:1;min-width:0}
-.meal-info h4{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meal-info p{font-size:11px;color:var(--text2);margin-top:2px}
-.meal-cal{font-size:16px;font-weight:600;flex-shrink:0}
-.risk-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600;margin-top:4px}
-.risk-Low{background:var(--success-bg);color:var(--green);border:1px solid var(--success-border)}
-.risk-Medium{background:var(--warn-bg);color:var(--amber);border:1px solid var(--warn-border)}
-.risk-High{background:var(--danger-bg);color:var(--red);border:1px solid var(--danger-border)}
-.empty-state{color:var(--text3);font-size:13px;text-align:center;padding:20px 0}
-
-/* ── Meds ── */
-.med-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.med-card{background:var(--surface2);border:2px solid transparent;border-radius:12px;padding:12px;cursor:pointer;transition:all .18s;position:relative}
-.med-card.taken{border-color:var(--green);background:rgba(74,222,128,.06)}
-.med-card h4{font-size:12px;font-weight:600;line-height:1.3}
-.med-card .dose{font-size:11px;color:var(--text2);margin-top:3px}
-.med-card .time{font-size:10px;color:var(--text3);margin-top:6px}
-.med-card .check{position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .18s}
-.med-card.taken .check{opacity:1}
-
-/* ── Activity ── */
-.steps-hero{text-align:center;padding:12px 0 8px}
-.steps-num{font-size:52px;font-weight:600;letter-spacing:-2px;color:var(--teal);line-height:1}
-.steps-sub{font-size:12px;color:var(--text2);margin-top:4px}
-.progress-track{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin:12px 0 4px}
-.progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .6s ease}
-.progress-label{font-size:11px;color:var(--text3)}
-.steps-input-row{display:flex;gap:8px;margin-top:12px}
-.steps-input-row input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:15px;font-family:'Outfit',sans-serif;outline:none}
-.steps-input-row input:focus{border-color:var(--teal)}
-.steps-submit{width:44px;height:44px;border-radius:10px;background:var(--teal);border:none;color:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:18px;font-weight:600}
-.exercise-item{background:var(--surface2);border-radius:10px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.exercise-item .name{font-size:14px;font-weight:500}
-.exercise-item .meta{font-size:11px;color:var(--text2);margin-top:2px}
-.exercise-item .burned{font-size:13px;color:var(--green);font-weight:500}
-.voice-btn{width:100%;display:flex;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:13px 16px;cursor:pointer;transition:all .18s;font-family:'Outfit',sans-serif;color:var(--text2);font-size:13px}
-.voice-btn:hover,.voice-btn:active{border-color:var(--teal)}
-.voice-btn.recording{border-color:var(--red);background:var(--danger-bg);animation:pulse 1.2s infinite}
-.voice-dot{width:10px;height:10px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background .18s}
-.voice-btn.recording .voice-dot{background:var(--red)}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.3)}50%{box-shadow:0 0 0 8px rgba(248,113,113,0)}}
-
-/* ── Insights ── */
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-.stat-card .num{font-size:24px;font-weight:600;margin:4px 0 2px;line-height:1}
-.stat-card .lbl{font-size:11px;color:var(--text2)}
-.stat-card .sub{font-size:11px;color:var(--text3);margin-top:3px}
-.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
-.bar-day{font-size:11px;color:var(--text2);width:26px;flex-shrink:0}
-.bar-track{flex:1;height:18px;background:var(--surface2);border-radius:5px;overflow:hidden}
-.bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--violet),var(--teal));transition:width .7s ease}
-.bar-fill.over{background:linear-gradient(90deg,var(--red),var(--amber))}
-.bar-val{font-size:11px;color:var(--text2);width:38px;text-align:right;flex-shrink:0}
-.advice-item{background:var(--surface2);border-radius:10px;padding:12px;display:flex;gap:10px;margin-bottom:8px}
-.advice-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:1px}
-.advice-item p{font-size:13px;line-height:1.5}
-.advice-item .tag{font-size:10px;margin-top:4px;font-weight:600;letter-spacing:.5px}
-
-/* ── Meds screen ── */
-.med-full-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px}
-.med-header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
-.med-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.med-header h3{font-size:15px;font-weight:600;line-height:1.3}
-.med-header .class{font-size:11px;color:var(--text2);margin-top:3px}
-.med-detail-row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--border);font-size:13px}
-.med-detail-row .lbl{color:var(--text2)}
-.med-detail-row .val{font-weight:500;text-align:right;max-width:60%}
-.flag{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;margin-top:8px;font-size:12px;line-height:1.5}
-.flag svg{width:16px;height:16px;flex-shrink:0;margin-top:1px;stroke-width:2}
-.flag-danger{background:var(--danger-bg);border:1px solid var(--danger-border);color:var(--red)}
-.flag-warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--amber)}
-.flag-info{background:var(--info-bg);border:1px solid var(--info-border);color:var(--blue)}
-.flag-success{background:var(--success-bg);border:1px solid var(--success-border);color:var(--green)}
-.interaction-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
-.i-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
-.interaction-row .food{font-weight:500;min-width:120px}
-.interaction-row .reason{font-size:11px;color:var(--text2)}
-.streak-row{display:flex;gap:5px;margin-top:8px}
-.streak-dot{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
-.streak-done{background:rgba(74,222,128,.15);color:var(--green)}
-.streak-miss{background:var(--surface2);color:var(--text3)}
-
-/* ── Food modal ── */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+/* FAB */
+.fab{position:absolute;bottom:72px;right:16px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#4ecdc4,#185FA5);border:none;color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(11,26,46,.3);transition:transform .18s;z-index:99}
+.fab:active{transform:scale(.92)}
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(11,26,46,.55);backdrop-filter:blur(5px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .overlay.open{opacity:1;pointer-events:all}
-.modal{background:var(--surface);border-radius:24px 24px 0 0;padding:20px 20px 32px;width:100%;max-width:480px;transform:translateY(100%);transition:transform .32s cubic-bezier(.34,1.2,.64,1);max-height:92dvh;overflow-y:auto}
+.modal{background:#fff;border-radius:24px 24px 0 0;padding:20px 20px 32px;width:100%;max-width:480px;transform:translateY(100%);transition:transform .32s cubic-bezier(.34,1.2,.64,1);max-height:92dvh;overflow-y:auto}
 .overlay.open .modal{transform:translateY(0)}
-.modal-handle{width:36px;height:4px;background:var(--surface3);border-radius:2px;margin:0 auto 18px}
-.modal h2{font-size:18px;font-weight:600;margin-bottom:4px}
+.modal-handle{width:36px;height:4px;background:#d0dde8;border-radius:2px;margin:0 auto 18px}
+.modal h2{font-size:18px;font-weight:600;margin-bottom:4px;color:var(--navy)}
 .modal .subtitle{font-size:13px;color:var(--text2);margin-bottom:16px}
-.upload-zone{border:2px dashed var(--surface3);border-radius:14px;padding:28px;text-align:center;cursor:pointer;transition:all .18s;position:relative}
-.upload-zone:hover,.upload-zone:active{border-color:var(--teal);background:rgba(78,205,196,.04)}
+.upload-zone{border:2px dashed #c4d4e2;border-radius:14px;padding:28px;text-align:center;cursor:pointer;transition:all .18s;position:relative}
+.upload-zone:active{border-color:var(--blue);background:rgba(24,95,165,.04)}
 .upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
-.upload-zone svg{width:36px;height:36px;stroke:var(--teal);margin-bottom:8px}
+.upload-zone svg{width:36px;height:36px;stroke:var(--blue);margin-bottom:8px}
 .upload-zone p{color:var(--text2);font-size:13px}
 .preview-img{width:100%;border-radius:12px;object-fit:cover;max-height:180px;display:none;margin-bottom:12px}
 .ai-thinking{display:none;text-align:center;padding:16px 0}
@@ -178,296 +213,348 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);font
 .dots span:nth-child(2){animation-delay:.2s}
 .dots span:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,80%,100%{transform:scale(.7);opacity:.4}40%{transform:scale(1.1);opacity:1}}
-.ai-result{display:none;background:var(--surface2);border-radius:14px;padding:14px;margin-bottom:12px}
+.ai-result{display:none;background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
 .ai-result.show{display:block}
-.ai-result h3{font-size:16px;font-weight:600;margin-bottom:10px}
-.result-row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,.05);font-size:13px}
+.ai-result h3{font-size:16px;font-weight:600;margin-bottom:10px;color:var(--navy)}
+.result-row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border);font-size:13px}
 .result-row .lbl{color:var(--text2)}
-.result-row .val{font-weight:500}
+.result-row .val{font-weight:500;color:var(--navy)}
 .risk-box{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12px;line-height:1.5}
-.btn{width:100%;padding:13px;border-radius:12px;border:none;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .18s;margin-top:8px}
-.btn-primary{background:linear-gradient(135deg,var(--teal),var(--violet));color:var(--bg)}
-.btn-secondary{background:var(--surface2);color:var(--text2)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-
-/* ── Toast ── */
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--surface3);border:1px solid var(--border);border-radius:12px;padding:10px 18px;font-size:13px;z-index:400;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.btn{width:100%;padding:13px;border-radius:12px;border:none;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px}
+.btn-primary{background:linear-gradient(135deg,#4ecdc4,#185FA5);color:#fff}
+.btn-secondary{background:var(--card2);color:var(--text2)}
+/* Toast */
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--navy);border:1px solid #1a3a5c;border-radius:12px;padding:9px 18px;font-size:12px;color:var(--ice);z-index:400;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{opacity:1}
-
-/* ── BMI bar ── */
-.bmi-track{height:8px;background:var(--surface2);border-radius:4px;position:relative;margin:10px 0 5px;overflow:visible}
-.bmi-gradient{position:absolute;inset:0;border-radius:4px;background:linear-gradient(to right,#60a5fa 0%,#4ade80 30%,#fbbf24 60%,#f87171 100%)}
-.bmi-pin{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:white;transform:translateX(-50%)}
+/* Onboarding */
+.onboard{position:absolute;inset:0;background:var(--navy);z-index:500;display:flex;flex-direction:column}
+.ob-step{flex:1;display:none;flex-direction:column;padding:44px 28px 28px;overflow-y:auto}
+.ob-step.active{display:flex}
+.ob-logo{margin:0 auto 24px}
+.ob-h{font-size:24px;font-weight:200;letter-spacing:2px;color:var(--ice);text-align:center;margin-bottom:8px}
+.ob-h b{font-weight:600;color:var(--teal)}
+.ob-h sup{font-weight:600;color:var(--teal);font-size:14px}
+.ob-sub{font-size:13px;color:#8aacc0;text-align:center;line-height:1.6;margin-bottom:28px;padding:0 6px}
+.ob-field{margin-bottom:16px}
+.ob-field label{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#4a6a82;display:block;margin-bottom:6px}
+.ob-field input{width:100%;background:#0f2236;border:1px solid #1a3a5c;border-radius:10px;padding:12px 14px;color:var(--ice);font-size:15px;font-family:'Outfit',sans-serif;outline:none}
+.ob-field input:focus{border-color:var(--teal)}
+.ob-goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ob-goal{background:#0f2236;border:2px solid #1a3a5c;border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .15s}
+.ob-goal.sel{border-color:var(--teal);background:rgba(78,205,196,.08)}
+.ob-goal .t{font-size:13px;font-weight:500;color:var(--ice)}
+.ob-goal .s{font-size:10px;color:#8aacc0;margin-top:3px}
+.ob-meds{display:flex;flex-direction:column;gap:8px}
+.ob-med{display:flex;align-items:center;gap:10px;background:#0f2236;border:1px solid #1a3a5c;border-radius:10px;padding:11px 14px}
+.ob-med .nm{font-size:13px;color:var(--ice);flex:1}
+.ob-med .tm{font-size:11px;color:#8aacc0}
+.ob-dots{display:flex;justify-content:center;gap:6px;margin:16px 0}
+.ob-dot{width:7px;height:7px;border-radius:50%;background:#1a3a5c;transition:all .2s}
+.ob-dot.on{background:var(--teal);width:20px;border-radius:4px}
+.ob-btn{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#4ecdc4,#185FA5);color:#fff;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin-top:auto}
+.ob-skip{background:none;border:none;color:#4a6a82;font-size:12px;font-family:'Outfit',sans-serif;cursor:pointer;padding:12px;width:100%}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- Header -->
-  <div class="header">
-    <div class="header-brand">
-      <svg class="logo-ring" viewBox="0 0 36 36" fill="none">
-        <circle cx="18" cy="18" r="16" stroke="#1a3a5c" stroke-width="1"/>
-        <circle cx="18" cy="18" r="12" fill="#0f2744"/>
-        <circle cx="18" cy="18" r="12" stroke="#4ecdc4" stroke-width="1.2" opacity=".7"/>
-        <path d="M12 18 Q12 13 18 13 Q24 13 24 18 Q24 23 28 23" fill="none" stroke="#4ecdc4" stroke-width="1.8" stroke-linecap="round"/>
-        <circle cx="12" cy="18" r="1.8" fill="#4ecdc4"/>
-        <circle cx="28" cy="23" r="1.8" fill="#7c6af7"/>
-        <circle cx="18" cy="18" r="1.2" fill="#e8f4f8"/>
+  <div class="onboard" id="onboard">
+    <div class="ob-step active" id="ob1">
+      <svg class="ob-logo" width="84" height="92" viewBox="0 0 96 104">
+        <path d="M48 8 L82 20 V48 C82 70 67 86 48 92 C29 86 14 70 14 48 V20 Z" fill="#0f2744"/>
+        <path d="M48 8 L82 20 V48 C82 70 67 86 48 92 C29 86 14 70 14 48 V20 Z" fill="none" stroke="#185FA5" stroke-width="1.5"/>
+        <text x="30" y="62" font-family="Outfit, sans-serif" font-size="42" font-weight="600" fill="#4ecdc4">C</text>
+        <text x="56" y="44" font-family="Outfit, sans-serif" font-size="22" font-weight="600" fill="#7c6af7">3</text>
       </svg>
-      <div class="brand-text">
-        <h1>C<span>3</span></h1>
-        <p>Cool · Calm · Collected</p>
-      </div>
+      <div class="ob-h">Welcome to <b>C<sup>3</sup></b></div>
+      <div class="ob-sub">Cool, Calm &amp; Collected — your personal health agent. Let's set up your profile so C³ can tailor its advice to you. Takes about 30 seconds.</div>
+      <button class="ob-btn" onclick="obNext(2)">Get started</button>
+      <button class="ob-skip" onclick="finishOnboard()">Skip for now</button>
     </div>
-    <div class="header-right">
-      <span class="date-label" id="hdr-date"></span>
-      <span class="greeting" id="hdr-greet"></span>
+    <div class="ob-step" id="ob2">
+      <div class="ob-h" style="font-size:20px;margin-top:8px">About you</div>
+      <div class="ob-sub" style="margin-bottom:20px">We use this to calculate your daily calorie target.</div>
+      <div class="ob-field"><label>Weight (kg)</label><input type="number" id="ob-weight" value="86"></div>
+      <div class="ob-field"><label>Height</label><input type="text" id="ob-height" value="5'8&quot; (172.7 cm)"></div>
+      <div class="ob-field"><label>Age</label><input type="number" id="ob-age" value="40"></div>
+      <div class="ob-dots"><span class="ob-dot"></span><span class="ob-dot on"></span><span class="ob-dot"></span><span class="ob-dot"></span></div>
+      <button class="ob-btn" onclick="obNext(3)">Continue</button>
+    </div>
+    <div class="ob-step" id="ob3">
+      <div class="ob-h" style="font-size:20px;margin-top:8px">Your goal</div>
+      <div class="ob-sub" style="margin-bottom:20px">BMI 28.8 — a steady loss is recommended for your blood pressure &amp; cholesterol.</div>
+      <div class="ob-goals">
+        <div class="ob-goal" onclick="selGoal(this,'Lose fast')"><div class="t">Lose fast</div><div class="s">−750 kcal</div></div>
+        <div class="ob-goal sel" onclick="selGoal(this,'Lose steadily')"><div class="t">Lose steadily</div><div class="s">−500 kcal</div></div>
+        <div class="ob-goal" onclick="selGoal(this,'Maintain')"><div class="t">Maintain</div><div class="s">±0 kcal</div></div>
+        <div class="ob-goal" onclick="selGoal(this,'Build muscle')"><div class="t">Build muscle</div><div class="s">+300 kcal</div></div>
+      </div>
+      <div style="background:#0f2236;border-radius:12px;padding:14px;margin-top:16px;text-align:center">
+        <div style="font-size:11px;color:#8aacc0;text-transform:uppercase;letter-spacing:.5px">Daily target</div>
+        <div style="font-size:30px;font-weight:600;color:#4ecdc4;margin-top:4px" id="ob-target">1,744 kcal</div>
+      </div>
+      <div class="ob-dots"><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot on"></span><span class="ob-dot"></span></div>
+      <button class="ob-btn" onclick="obNext(4)">Continue</button>
+    </div>
+    <div class="ob-step" id="ob4">
+      <div class="ob-h" style="font-size:20px;margin-top:8px">Your medications</div>
+      <div class="ob-sub" style="margin-bottom:20px">C³ will remind you and check food interactions for you.</div>
+      <div class="ob-meds">
+        <div class="ob-med"><span style="font-size:16px">💊</span><div class="nm">Lercanidipine 20mg<div style="font-size:10px;color:#4a6a82">Blood pressure</div></div><span class="tm">8:00 AM</span></div>
+        <div class="ob-med"><span style="font-size:16px">💊</span><div class="nm">Atorvastatin 20mg<div style="font-size:10px;color:#4a6a82">Cholesterol</div></div><span class="tm">9:00 PM</span></div>
+        <div class="ob-med"><span style="font-size:16px">💊</span><div class="nm">Multi-vitamins<div style="font-size:10px;color:#4a6a82">Daily supplement</div></div><span class="tm">8:00 AM</span></div>
+      </div>
+      <div class="flag fd" style="margin-top:14px">🚫 C³ will flag grapefruit — contraindicated with both your medications</div>
+      <div class="ob-dots"><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot on"></span></div>
+      <button class="ob-btn" onclick="finishOnboard()">Enter C³</button>
     </div>
   </div>
 
-  <!-- Screens -->
+  <div class="header">
+    <div class="brand">
+      <svg class="lmark" viewBox="0 0 96 104">
+        <path d="M48 8 L82 20 V48 C82 70 67 86 48 92 C29 86 14 70 14 48 V20 Z" fill="#0f2744"/>
+        <path d="M48 8 L82 20 V48 C82 70 67 86 48 92 C29 86 14 70 14 48 V20 Z" fill="none" stroke="#185FA5" stroke-width="1.5"/>
+        <text x="30" y="62" font-family="Outfit, sans-serif" font-size="42" font-weight="600" fill="#4ecdc4">C</text>
+        <text x="56" y="44" font-family="Outfit, sans-serif" font-size="22" font-weight="600" fill="#7c6af7">3</text>
+      </svg>
+      <div><h1>C<sup>3</sup></h1><p>Cool · Calm · Collected</p></div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-meta"><div class="dt" id="hdr-date"></div><div class="gr" id="hdr-gr"></div></div>
+      <button class="gear" onclick="sw('settings',null)" aria-label="Settings">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.528-.738a1.125 1.125 0 01.12-1.45l.774-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </button>
+    </div>
+  </div>
+
   <div class="screens">
 
-    <!-- HOME -->
-    <div class="screen active" id="screen-home">
+    <div class="screen active" id="s-home">
+      <div class="banner">
+        <div class="b-greet" id="ban-greet">Here's your day</div>
+        <div class="b-sub" id="ban-sub">Loading…</div>
+        <div class="b-stats">
+          <div class="b-stat"><div class="v" id="ban-cal">0</div><div class="l">kcal</div></div>
+          <div class="b-stat"><div class="v" id="ban-steps">0</div><div class="l">steps</div></div>
+          <div class="b-stat"><div class="v" id="ban-water">0</div><div class="l">glasses</div></div>
+        </div>
+      </div>
+
       <div class="card">
-        <div class="card-label">Today's calories</div>
-        <div class="ring-wrap">
-          <svg class="ring-svg" viewBox="0 0 96 96">
-            <circle cx="48" cy="48" r="40" fill="none" stroke="#162d45" stroke-width="9"/>
-            <circle cx="48" cy="48" r="40" fill="none" stroke="url(#rg)" stroke-width="9"
-              stroke-linecap="round" stroke-dasharray="251" id="calRing"
-              stroke-dashoffset="251" transform="rotate(-90 48 48)"/>
-            <defs>
-              <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#7c6af7"/>
-                <stop offset="100%" stop-color="#4ecdc4"/>
-              </linearGradient>
-            </defs>
+        <div class="clbl">Today's calories</div>
+        <div class="ring-row">
+          <svg width="90" height="90" viewBox="0 0 90 90" style="flex-shrink:0">
+            <circle cx="45" cy="45" r="38" fill="none" stroke="#dbe5ef" stroke-width="8"/>
+            <circle cx="45" cy="45" r="38" fill="none" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" stroke-dasharray="239" id="calRing" stroke-dashoffset="239" transform="rotate(-90 45 45)"/>
+            <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#185FA5"/><stop offset="100%" stop-color="#0b1a2e"/></linearGradient></defs>
           </svg>
-          <div class="ring-info">
-            <h2 id="cal-num">0</h2>
-            <div class="unit">kcal consumed</div>
-            <div class="goal">Goal: <span id="goal-display">1,744</span> kcal</div>
-            <div class="remaining" id="cal-remaining" style="color:var(--teal)">1,744 remaining</div>
+          <div>
+            <div class="ring-num" id="cal-n">0</div>
+            <div class="ring-unit">kcal consumed</div>
+            <div class="ring-goal">Goal: 1,744 kcal</div>
+            <div class="ring-rem" id="cal-rem" style="color:#185FA5">1,744 remaining</div>
           </div>
         </div>
         <div class="macros">
-          <div class="macro"><div class="val" id="m-carb" style="color:var(--amber)">0g</div><div class="lbl">Carbs</div></div>
-          <div class="macro"><div class="val" id="m-prot" style="color:var(--blue)">0g</div><div class="lbl">Protein</div></div>
-          <div class="macro"><div class="val" id="m-fat" style="color:var(--red)">0g</div><div class="lbl">Fat</div></div>
+          <div class="mac"><div class="v" style="color:#a16207" id="mc">0g</div><div class="l">Carbs</div></div>
+          <div class="mac"><div class="v" style="color:#185FA5" id="mp">0g</div><div class="l">Protein</div></div>
+          <div class="mac"><div class="v" style="color:#b91c1c" id="mf">0g</div><div class="l">Fat</div></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-label">Medications today</div>
-        <div class="med-grid" id="med-home"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-label">Activity</div>
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <div style="font-size:28px;font-weight:600;letter-spacing:-1px" id="home-steps">0</div>
-            <div style="font-size:12px;color:var(--text2)">steps today</div>
-          </div>
-          <div style="text-align:right">
-            <div style="font-size:22px;font-weight:600;color:var(--green)" id="home-burned">0</div>
-            <div style="font-size:12px;color:var(--text2)">kcal burned</div>
-          </div>
+        <div class="clbl">Water intake</div>
+        <div class="water-top">
+          <div class="water-amt" id="water-amt">0.0L <span>/ 2.5L</span></div>
+          <div class="water-goal" id="water-goal">0 of 8 glasses</div>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="steps-prog" style="width:0%"></div></div>
-        <div class="progress-label" id="steps-prog-lbl">0 of 10,000 steps</div>
+        <div class="glasses" id="glasses"></div>
+        <div class="water-row">
+          <button class="water-btn" onclick="addWater(-1)">− Remove</button>
+          <button class="water-btn" onclick="addWater(1)" style="background:#185FA5;color:#fff;border-color:#185FA5">+ Add glass</button>
+        </div>
       </div>
 
       <div class="card">
-        <div class="card-label">Meals logged</div>
+        <div class="clbl">Medications</div>
+        <div class="med-grid" id="med-h"></div>
+      </div>
+
+      <div class="card">
+        <div class="clbl">Activity today</div>
+        <div class="act-strip">
+          <div class="act-box"><div class="n" id="h-steps">0</div><div class="l">steps</div></div>
+          <div class="act-box"><div class="n" style="color:#15803d" id="h-burn">0</div><div class="l">kcal burned</div></div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="sp1" style="width:0%"></div></div>
+        <div class="prog-lbl" id="sl1">0 of 10,000 steps</div>
+      </div>
+
+      <div class="card">
+        <div class="clbl">Meals logged</div>
         <div id="meal-list"></div>
-        <div class="empty-state" id="meal-empty">No meals yet — tap + to log food</div>
+        <div class="empty" id="meal-empty">No meals yet — tap + to log food</div>
       </div>
     </div>
 
-    <!-- ACTIVITY -->
-    <div class="screen" id="screen-activity">
+    <div class="screen" id="s-activity">
       <div class="card">
-        <div class="card-label">Steps</div>
+        <div class="clbl">Steps</div>
         <div class="steps-hero">
-          <div class="steps-num" id="steps-big">0</div>
-          <div class="steps-sub">Goal: 10,000 &nbsp;·&nbsp; <span style="color:var(--green)" id="act-burned">0 kcal burned</span></div>
+          <div class="steps-n" id="st-big">0</div>
+          <div class="steps-s">Goal 10,000 · <span style="color:#15803d" id="st-burn">0 kcal burned</span></div>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="steps-prog2" style="width:0%"></div></div>
-        <div class="progress-label" id="steps-prog-lbl2">0 of 10,000 steps</div>
-        <div class="steps-input-row" style="margin-top:14px">
-          <input type="number" id="steps-input" placeholder="Enter today's steps…">
-          <button class="steps-submit" onclick="updateSteps()">✓</button>
+        <div class="prog-track"><div class="prog-fill" id="sp2" style="width:0%"></div></div>
+        <div class="prog-lbl" id="sl2">0 of 10,000 steps</div>
+        <div class="steps-row">
+          <input type="number" id="st-in" placeholder="Enter today's steps…">
+          <button class="steps-btn" onclick="updSteps()">✓</button>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-label">Exercise log</div>
-        <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">
-          <div class="voice-dot"></div>
-          <span id="voice-lbl">Tap to describe exercise by voice</span>
+        <div class="clbl">Exercise log</div>
+        <button class="voice-b" id="vbtn" onclick="togVoice()">
+          <div class="vdot"></div>
+          <span id="vlbl">Tap to describe exercise by voice</span>
         </button>
-        <div style="margin-top:12px" id="exercise-list"></div>
-        <div class="empty-state" id="exercise-empty">No exercise logged today</div>
+        <div style="margin-top:10px" id="ex-list"></div>
+        <div class="empty" id="ex-empty">No exercise logged today</div>
       </div>
     </div>
 
-    <!-- INSIGHTS -->
-    <div class="screen" id="screen-insights">
+    <div class="screen" id="s-insights">
       <div class="stat-grid">
-        <div class="stat-card"><div class="lbl">Weekly avg</div><div class="num" id="ins-avg" style="color:var(--violet)">—</div><div class="sub">kcal/day</div></div>
-        <div class="stat-card"><div class="lbl">Net balance</div><div class="num" id="ins-net" style="color:var(--green)">—</div><div class="sub" id="ins-net-sub">kcal this week</div></div>
-        <div class="stat-card"><div class="lbl">Avg steps</div><div class="num" id="ins-steps" style="color:var(--teal)">—</div><div class="sub">per day</div></div>
-        <div class="stat-card"><div class="lbl">Log streak</div><div class="num" id="ins-streak" style="color:var(--amber)">7</div><div class="sub">days</div></div>
+        <div class="stat"><div class="l">Weekly avg</div><div class="n" id="i-avg" style="color:#185FA5">—</div><div class="s">kcal/day</div></div>
+        <div class="stat"><div class="l">Net balance</div><div class="n" id="i-net" style="color:#15803d">—</div><div class="s" id="i-ns">this week</div></div>
+        <div class="stat"><div class="l">Avg steps</div><div class="n" id="i-st" style="color:#0b1a2e">—</div><div class="s">per day</div></div>
+        <div class="stat"><div class="l">Streak</div><div class="n" id="i-sk" style="color:#a16207">7</div><div class="s">days logged</div></div>
       </div>
       <div class="card">
-        <div class="card-label">Weekly calories</div>
-        <div id="bar-chart"></div>
+        <div class="clbl">Weekly calories</div>
+        <div id="bchart"></div>
       </div>
       <div class="card">
-        <div class="card-label">Your profile</div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Weight / Height</span><span style="font-weight:500">86 kg · 5'8"</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">BMI</span><span style="font-weight:500;color:var(--amber)">28.8 · Overweight</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">BMR (Mifflin-St Jeor)</span><span style="font-weight:500">1,870 kcal</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">TDEE</span><span style="font-weight:500">2,244 kcal</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0"><span style="color:var(--text2)">Daily target (lose steadily)</span><span style="font-weight:500;color:var(--teal)">1,744 kcal</span></div>
-        <div class="bmi-track"><div class="bmi-gradient"></div><div class="bmi-pin" style="left:57.6%"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3)"><span>Underweight</span><span>Healthy</span><span>Overweight</span><span>Obese</span></div>
+        <div class="clbl">Your profile</div>
+        <div class="prow"><span class="lbl">Weight / Height</span><span class="val">86 kg · 5'8"</span></div>
+        <div class="prow"><span class="lbl">BMI</span><span class="val" style="color:#a16207">28.8 · Overweight</span></div>
+        <div class="prow"><span class="lbl">BMR</span><span class="val">1,870 kcal</span></div>
+        <div class="prow"><span class="lbl">TDEE</span><span class="val">2,244 kcal</span></div>
+        <div class="prow"><span class="lbl">Daily target</span><span class="val" style="color:#185FA5">1,744 kcal</span></div>
+        <div class="bmi-t"><div class="bmi-g"></div><div class="bmi-pin" style="left:57.6%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:#9ab0c4"><span>Under</span><span>Healthy</span><span>Over</span><span>Obese</span></div>
       </div>
       <div class="card">
-        <div class="card-label">Dietary advice</div>
-        <div id="advice-list"></div>
+        <div class="clbl">Dietary advice</div>
+        <div id="adv-list"></div>
       </div>
     </div>
 
-    <!-- MEDS -->
-    <div class="screen" id="screen-meds">
-      <div class="section-label" style="margin-top:4px">Today's medications</div>
-      <div class="med-grid" id="med-full" style="margin-bottom:16px"></div>
-
-      <div class="med-full-card">
-        <div class="med-header">
-          <div class="med-icon" style="background:var(--info-bg)">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--blue)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
-          </div>
-          <div>
-            <h3>Lercanidipine 20 mg</h3>
-            <div class="class">Calcium channel blocker · Blood pressure</div>
-          </div>
-        </div>
-        <div class="med-detail-row"><span class="lbl">Take</span><span class="val">15 min before breakfast — empty stomach</span></div>
-        <div class="med-detail-row"><span class="lbl">Reminder</span><span class="val" style="color:var(--green)">8:00 AM daily</span></div>
-        <div class="med-detail-row"><span class="lbl">Mechanism</span><span class="val">Relaxes arterial walls, lowers BP</span></div>
-        <div class="flag flag-danger">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
-          <span>Grapefruit & pomelo strictly contraindicated — inhibits CYP3A4, causing dangerous BP drop</span>
-        </div>
-        <div class="flag flag-warn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
-          <span>Alcohol amplifies BP-lowering effect — limit to 1–2 units occasionally</span>
-        </div>
-        <div class="flag flag-info">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
-          <span>High-fat meals increase absorption — always take fasting at a consistent time</span>
-        </div>
+    <div class="screen" id="s-meds">
+      <div class="slbl">Today's medications</div>
+      <div class="med-grid" id="med-f" style="margin-bottom:12px"></div>
+      <div class="mdc">
+        <div class="mdc-head"><div class="mdc-ic" style="background:rgba(24,95,165,.1)">💊</div><div><h3>Lercanidipine 20 mg</h3><div class="cls">Calcium channel blocker · Blood pressure</div></div></div>
+        <div class="mdr"><span class="lbl">When</span><span class="val">15 min before breakfast, fasting</span></div>
+        <div class="mdr"><span class="lbl">Reminder</span><span class="val" style="color:#15803d">8:00 AM daily</span></div>
+        <div class="flag fd">🚫 Grapefruit strictly contraindicated — CYP3A4 inhibition, dangerous BP drop</div>
+        <div class="flag fw">⚠ Alcohol amplifies BP-lowering — limit to 1–2 units occasionally</div>
+        <div class="flag fi">ℹ High-fat meals increase absorption — always take fasting</div>
       </div>
-
-      <div class="med-full-card">
-        <div class="med-header">
-          <div class="med-icon" style="background:var(--warn-bg)">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--amber)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1 1 .03 2.798-1.414 2.798H4.213c-1.444 0-2.414-1.798-1.414-2.798L4.2 15.3"/></svg>
-          </div>
-          <div>
-            <h3>Atorvastatin 20 mg</h3>
-            <div class="class">HMG-CoA reductase inhibitor · Cholesterol</div>
-          </div>
-        </div>
-        <div class="med-detail-row"><span class="lbl">Take</span><span class="val">Evening — with or after food</span></div>
-        <div class="med-detail-row"><span class="lbl">Reminder</span><span class="val" style="color:var(--green)">9:00 PM daily</span></div>
-        <div class="med-detail-row"><span class="lbl">Note</span><span class="val">Atorvastatin can be taken at any time of day — evening is preferred</span></div>
-        <div class="flag flag-danger">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
-          <span>Grapefruit strictly contraindicated with atorvastatin — increases drug levels up to 15×, raising myopathy risk</span>
-        </div>
-        <div class="flag flag-warn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
-          <span>Report unexplained muscle pain, weakness or dark urine to your GP immediately</span>
-        </div>
-        <div class="flag flag-success">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.633 10.5c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 012.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 00.322-1.672V3a.75.75 0 01.75-.75A2.25 2.25 0 0116.5 4.5c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 01-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 00-1.423-.23H5.904M14.25 9h2.25M5.904 18.375c.083.205.173.405.27.6H5.25a2.25 2.25 0 01-2.25-2.25v-6a2.25 2.25 0 012.25-2.25h2.272l.055-.002"/></svg>
-          <span>CoQ10 can be depleted by statins — eat oily fish, nuts, broccoli and spinach regularly</span>
-        </div>
-        <div class="flag flag-info">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
-          <span>Take multi-vitamins at least 2 hrs apart from atorvastatin — check label for high-dose niacin</span>
-        </div>
+      <div class="mdc">
+        <div class="mdc-head"><div class="mdc-ic" style="background:rgba(161,98,7,.09)">💊</div><div><h3>Atorvastatin 20 mg</h3><div class="cls">HMG-CoA reductase inhibitor · Cholesterol</div></div></div>
+        <div class="mdr"><span class="lbl">When</span><span class="val">Evening — with or after food</span></div>
+        <div class="mdr"><span class="lbl">Reminder</span><span class="val" style="color:#15803d">9:00 PM daily</span></div>
+        <div class="flag fd">🚫 Grapefruit contraindicated — increases atorvastatin levels up to 15×</div>
+        <div class="flag fw">⚠ Report muscle pain, weakness or dark urine to your GP immediately</div>
+        <div class="flag fs">✓ CoQ10 may be depleted — eat oily fish, nuts, broccoli and spinach</div>
       </div>
-
       <div class="card">
-        <div class="card-label">Food interactions</div>
-        <div class="interaction-row" style="border-top:none"><div class="i-dot" style="background:var(--red)"></div><div><div class="food">Grapefruit / pomelo / Seville orange</div><div class="reason">Contraindicated with both medications — CYP3A4 inhibition</div></div></div>
-        <div class="interaction-row"><div class="i-dot" style="background:var(--amber)"></div><div><div class="food">Alcohol</div><div class="reason">Amplifies Lercanidipine BP-lowering — limit strictly</div></div></div>
-        <div class="interaction-row"><div class="i-dot" style="background:var(--amber)"></div><div><div class="food">Liquorice (large amounts)</div><div class="reason">Raises BP, counteracts Lercanidipine</div></div></div>
-        <div class="interaction-row"><div class="i-dot" style="background:var(--green)"></div><div><div class="food">Oily fish 2×/week</div><div class="reason">Omega-3s reduce triglycerides, support atorvastatin</div></div></div>
-        <div class="interaction-row"><div class="i-dot" style="background:var(--green)"></div><div><div class="food">Oats, beans, lentils</div><div class="reason">Soluble fibre lowers LDL cholesterol</div></div></div>
-        <div class="interaction-row"><div class="i-dot" style="background:var(--green)"></div><div><div class="food">Olive oil, avocado, nuts</div><div class="reason">Unsaturated fats support cholesterol profile</div></div></div>
+        <div class="clbl">Food interactions</div>
+        <div class="irow" style="border-top:none"><div class="idot" style="background:#b91c1c"></div><span class="ifood">Grapefruit / pomelo</span><span class="ireason">Both meds — CYP3A4 inhibition</span></div>
+        <div class="irow"><div class="idot" style="background:#a16207"></div><span class="ifood">Alcohol</span><span class="ireason">Amplifies Lercanidipine effect</span></div>
+        <div class="irow"><div class="idot" style="background:#15803d"></div><span class="ifood">Oily fish 2×/wk</span><span class="ireason">Supports atorvastatin, lowers triglycerides</span></div>
+        <div class="irow"><div class="idot" style="background:#15803d"></div><span class="ifood">Oats, beans, lentils</span><span class="ireason">Soluble fibre lowers LDL</span></div>
       </div>
-
       <div class="card">
-        <div class="card-label">7-day medication streak</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <span style="font-size:13px;font-weight:500">Last 7 days</span>
-          <span style="font-size:12px;color:var(--green)">6/7 complete</span>
-        </div>
-        <div class="streak-row" id="streak-row"></div>
+        <div class="clbl" style="margin-bottom:8px">7-day streak</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:500;color:#0b1a2e">Last 7 days</span><span style="color:#15803d">6/7</span></div>
+        <div class="streak-row" id="streak"></div>
       </div>
     </div>
 
-  </div><!-- /screens -->
+    <div class="screen" id="s-settings">
+      <div class="slbl">Profile</div>
+      <div class="set-group">
+        <div class="set-row"><div class="sl">Weight<div class="sub">Updates your calorie target</div></div><span class="sv">86 kg ›</span></div>
+        <div class="set-row"><div class="sl">Height</div><span class="sv">5'8" ›</span></div>
+        <div class="set-row"><div class="sl">Daily calorie goal</div><span class="sv">1,744 kcal ›</span></div>
+        <div class="set-row"><div class="sl">Goal type</div><span class="sv">Lose steadily ›</span></div>
+      </div>
+      <div class="slbl">Medication reminders</div>
+      <div class="set-group">
+        <div class="set-row"><div class="sl">Lercanidipine 20mg<div class="sub">Blood pressure</div></div><span class="sv">8:00 AM ›</span></div>
+        <div class="set-row"><div class="sl">Atorvastatin 20mg<div class="sub">Cholesterol</div></div><span class="sv">9:00 PM ›</span></div>
+        <div class="set-row"><div class="sl">Multi-vitamins</div><span class="sv">8:00 AM ›</span></div>
+        <div class="set-row"><div class="sl">+ Add medication</div><span class="chev">›</span></div>
+      </div>
+      <div class="slbl">Notifications</div>
+      <div class="set-group">
+        <div class="set-row"><div class="sl">Medication reminders</div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="set-row"><div class="sl">Water reminders<div class="sub">Every 2 hours</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="set-row"><div class="sl">Daily summary<div class="sub">9:00 PM each evening</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="set-row"><div class="sl">Step goal alerts</div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="slbl">Goals</div>
+      <div class="set-group">
+        <div class="set-row"><div class="sl">Daily step goal</div><span class="sv">10,000 ›</span></div>
+        <div class="set-row"><div class="sl">Daily water goal</div><span class="sv">2.5 L ›</span></div>
+        <div class="set-row"><div class="sl">Sodium limit</div><span class="sv">1,500 mg ›</span></div>
+      </div>
+      <div class="set-group">
+        <div class="set-row"><div class="sl" style="color:#185FA5">Replay onboarding</div><span class="chev" onclick="replayOnboard()">›</span></div>
+        <div class="set-row"><div class="sl">App version</div><span class="sv">C³ v1.0</span></div>
+      </div>
+      <div style="height:8px"></div>
+    </div>
 
-  <!-- FAB -->
+  </div>
+
   <button class="fab" onclick="openModal()" aria-label="Log food">+</button>
 
-  <!-- Tab bar -->
   <nav class="tabbar">
-    <button class="tab active" onclick="switchTab('home',this)" aria-label="Home">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+    <button class="tab active" onclick="sw('home',this)" aria-label="Home">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
       <span>Home</span>
     </button>
-    <button class="tab" onclick="switchTab('activity',this)" aria-label="Activity">
+    <button class="tab" onclick="sw('activity',this)" aria-label="Activity">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
       <span>Activity</span>
     </button>
-    <button class="tab" onclick="switchTab('insights',this)" aria-label="Insights">
+    <button class="tab" onclick="sw('insights',this)" aria-label="Insights">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
       <span>Insights</span>
     </button>
-    <button class="tab" onclick="switchTab('meds',this)" aria-label="Medications">
+    <button class="tab" onclick="sw('meds',this)" aria-label="Medications">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
       <span>Meds</span>
     </button>
   </nav>
 </div>
 
-<!-- Food modal -->
 <div class="overlay" id="overlay">
   <div class="modal">
     <div class="modal-handle"></div>
     <h2>Log food</h2>
     <p class="subtitle">Take a photo for AI nutrition analysis</p>
     <div class="upload-zone" id="upload-zone">
-      <input type="file" accept="image/*" capture="camera" id="file-input" onchange="handleImage(event)">
+      <input type="file" accept="image/*" capture="environment" id="file-input" onchange="handleImage(event)">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.776 48.776 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"/></svg>
       <p>Tap to take photo or upload</p>
     </div>
     <img id="preview" class="preview-img" alt="Food preview">
-    <div class="ai-thinking" id="thinking">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <p>Analysing your food…</p>
-    </div>
+    <div class="ai-thinking" id="thinking"><div class="dots"><span></span><span></span><span></span></div><p>Analysing your food…</p></div>
     <div class="ai-result" id="ai-result">
       <h3 id="r-name">—</h3>
       <div class="result-row"><span class="lbl">Calories</span><span class="val" id="r-cal">—</span></div>
@@ -486,326 +573,164 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);font
 <div class="toast" id="toast"></div>
 
 <script>
-const GOAL = 1744;
-const STEPS_GOAL = 10000;
-const DAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-
-const state = {
-  today: {cal:0,carbs:0,prot:0,fat:0,meals:[],steps:0,exercise:[]},
-  meds: [
-    {id:'lercan',name:'Lercanidipine 20mg',dose:'Before breakfast',time:'8:00 AM',taken:false},
-    {id:'atorva',name:'Atorvastatin 20mg',dose:'With evening meal',time:'9:00 PM',taken:false},
-    {id:'multi', name:'Multi-vitamins',   dose:'With breakfast',  time:'8:00 AM',taken:false},
+const GOAL=1744,SG=10000,WG=8;
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const st={
+  today:{cal:0,carbs:0,prot:0,fat:0,meals:[],steps:0,ex:[],water:0},
+  meds:[
+    {id:'l',name:'Lercanidipine 20mg',dose:'Before breakfast',time:'8:00 AM',taken:false},
+    {id:'a',name:'Atorvastatin 20mg',dose:'With evening meal',time:'9:00 PM',taken:false},
+    {id:'m',name:'Multi-vitamins',dose:'With breakfast',time:'8:00 AM',taken:false},
   ],
-  week: [1420,1680,1950,1310,1780,0,0],
-  weekSteps: [7200,8400,6100,9800,11200,0,0],
-  pending: null,
-  recording: false,
+  week:[1420,1680,1950,1310,1780,0,0],
+  wsteps:[7200,8400,6100,9800,11200,0,0],
+  recording:false, pending:null
 };
-
-const advice = [
-  {e:'🥦',t:'Target under 1,500 mg sodium/day — high sodium raises blood pressure significantly.',tag:'Blood pressure',col:'var(--red)'},
-  {e:'🐟',t:'Eat oily fish twice weekly — omega-3s lower triglycerides and support atorvastatin.',tag:'Cholesterol',col:'var(--teal)'},
-  {e:'🥑',t:'Replace saturated fats with unsaturated fats: avocado, olive oil, mixed nuts.',tag:'Cholesterol',col:'var(--blue)'},
-  {e:'🚫',t:'Avoid processed meats and full-fat dairy — high in saturated fat and sodium.',tag:'Both conditions',col:'var(--amber)'},
-  {e:'🫐',t:'Berries, leafy greens and oats reduce arterial inflammation and lower LDL.',tag:'Blood pressure',col:'var(--violet)'},
+const adv=[
+  {e:'🥦',t:'Under 1,500mg sodium/day — high sodium raises blood pressure.',tag:'Blood pressure',c:'#b91c1c'},
+  {e:'🐟',t:'Oily fish twice weekly — omega-3s support atorvastatin therapy.',tag:'Cholesterol',c:'#0b1a2e'},
+  {e:'🥑',t:'Swap saturated for unsaturated fats: avocado, olive oil, nuts.',tag:'Cholesterol',c:'#185FA5'},
+  {e:'🚫',t:'Avoid processed meats — high sodium and saturated fat.',tag:'Both',c:'#a16207'},
+  {e:'🫐',t:'Berries and leafy greens reduce arterial inflammation.',tag:'Blood pressure',c:'#185FA5'},
 ];
 
-/* ── Init ── */
+function obNext(n){document.querySelectorAll('.ob-step').forEach(s=>s.classList.remove('active'));document.getElementById('ob'+n).classList.add('active');}
+function selGoal(el,name){document.querySelectorAll('.ob-goal').forEach(g=>g.classList.remove('sel'));el.classList.add('sel');const t={'Lose fast':'1,494 kcal','Lose steadily':'1,744 kcal','Maintain':'2,244 kcal','Build muscle':'2,544 kcal'};document.getElementById('ob-target').textContent=t[name];}
+function finishOnboard(){document.getElementById('onboard').style.display='none';}
+function replayOnboard(){document.getElementById('onboard').style.display='flex';obNext(1);}
+
 function init(){
-  const now = new Date();
-  document.getElementById('hdr-date').textContent = now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
-  const h = now.getHours();
-  document.getElementById('hdr-greet').textContent = h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-  state.week[now.getDay()] = state.today.cal;
-  state.weekSteps[now.getDay()] = state.today.steps;
-  buildStreakDots();
-  buildAdvice();
-  renderAll();
+  const n=new Date();
+  document.getElementById('hdr-date').textContent=n.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const h=n.getHours();
+  document.getElementById('hdr-gr').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  st.week[n.getDay()]=st.today.cal;st.wsteps[n.getDay()]=st.today.steps;
+  buildAdv();buildStreak();buildGlasses();renderAll();
 }
-
-function renderAll(){renderHome();renderMedGrids();renderActivity();renderInsights();}
-
-/* ── Home ── */
-function renderHome(){
-  const {cal,carbs,prot,fat,meals,steps} = state.today;
-  document.getElementById('cal-num').textContent = cal.toLocaleString();
-  const rem = Math.max(0,GOAL-cal);
-  const el = document.getElementById('cal-remaining');
-  el.textContent = cal>GOAL ? 'Goal exceeded' : `${rem.toLocaleString()} remaining`;
-  el.style.color = cal>GOAL ? 'var(--red)' : 'var(--teal)';
-  const pct = Math.min(100,(cal/GOAL)*100);
-  document.getElementById('calRing').style.strokeDashoffset = 251-(251*pct/100);
-  document.getElementById('calRing').style.stroke = cal>GOAL ? 'var(--red)' : 'url(#rg)';
-  document.getElementById('m-carb').textContent = carbs+'g';
-  document.getElementById('m-prot').textContent = prot+'g';
-  document.getElementById('m-fat').textContent = fat+'g';
-  const burned = Math.round(steps*0.04);
-  document.getElementById('home-steps').textContent = steps.toLocaleString();
-  document.getElementById('home-burned').textContent = burned.toLocaleString();
-  const sp = Math.min(100,(steps/STEPS_GOAL)*100);
-  document.getElementById('steps-prog').style.width = sp+'%';
-  document.getElementById('steps-prog-lbl').textContent = `${steps.toLocaleString()} of ${STEPS_GOAL.toLocaleString()} steps`;
-  const ml = document.getElementById('meal-list');
-  const me = document.getElementById('meal-empty');
+function renderAll(){rHome();rMeds();rActivity();rInsights();rWater();rBanner();}
+function rBanner(){
+  const h=new Date().getHours();
+  const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  document.getElementById('ban-greet').textContent=greet+" — here's your day";
+  const taken=st.meds.filter(m=>m.taken).length;
+  const rem=Math.max(0,GOAL-st.today.cal);
+  document.getElementById('ban-sub').textContent=`${taken} of ${st.meds.length} meds taken · ${rem.toLocaleString()} kcal remaining · ${st.today.water} of ${WG} glasses of water.`;
+  document.getElementById('ban-cal').textContent=st.today.cal.toLocaleString();
+  document.getElementById('ban-steps').textContent=st.today.steps.toLocaleString();
+  document.getElementById('ban-water').textContent=st.today.water;
+}
+function buildGlasses(){document.getElementById('glasses').innerHTML=Array.from({length:WG},(_,i)=>`<div class="glass" id="glass${i}" onclick="setWater(${i})"><div class="fill"></div></div>`).join('');}
+function rWater(){
+  for(let i=0;i<WG;i++){const el=document.getElementById('glass'+i);if(i<st.today.water)el.classList.add('full');else el.classList.remove('full');}
+  document.getElementById('water-amt').innerHTML=`${(st.today.water*0.3125).toFixed(1)}L <span>/ 2.5L</span>`;
+  document.getElementById('water-goal').textContent=`${st.today.water} of ${WG} glasses`;
+}
+function setWater(i){st.today.water=(st.today.water===i+1)?i:i+1;rWater();rBanner();}
+function addWater(d){st.today.water=Math.max(0,Math.min(WG,st.today.water+d));rWater();rBanner();if(d>0&&st.today.water===WG)toast('💧 Daily water goal reached!');}
+function rHome(){
+  const {cal,carbs,prot,fat,meals,steps}=st.today;
+  document.getElementById('cal-n').textContent=cal.toLocaleString();
+  const rem=Math.max(0,GOAL-cal);const re=document.getElementById('cal-rem');
+  re.textContent=cal>GOAL?'Goal exceeded':`${rem.toLocaleString()} remaining`;re.style.color=cal>GOAL?'#b91c1c':'#185FA5';
+  const pct=Math.min(100,(cal/GOAL)*100);
+  document.getElementById('calRing').style.strokeDashoffset=239-(239*pct/100);
+  document.getElementById('calRing').style.stroke=cal>GOAL?'#b91c1c':'url(#g1)';
+  document.getElementById('mc').textContent=carbs+'g';document.getElementById('mp').textContent=prot+'g';document.getElementById('mf').textContent=fat+'g';
+  document.getElementById('h-steps').textContent=steps.toLocaleString();
+  document.getElementById('h-burn').textContent=Math.round(steps*0.04).toLocaleString();
+  document.getElementById('sp1').style.width=Math.min(100,(steps/SG)*100)+'%';
+  document.getElementById('sl1').textContent=`${steps.toLocaleString()} of ${SG.toLocaleString()} steps`;
+  const ml=document.getElementById('meal-list'),me=document.getElementById('meal-empty');
   if(!meals.length){ml.innerHTML='';me.style.display='block';}
-  else{
-    me.style.display='none';
-    ml.innerHTML = meals.map(m=>`
-      <div class="meal-item">
-        <div class="meal-emoji">${m.emoji}</div>
-        <div class="meal-info">
-          <h4>${m.name}</h4>
-          <p>${m.time}</p>
-          <div class="risk-pill risk-${m.risk}">${m.risk} risk</div>
-        </div>
-        <div class="meal-cal">${m.cal}</div>
-      </div>`).join('');
-  }
+  else{me.style.display='none';ml.innerHTML=meals.map(m=>`<div class="meal"><div class="meal-em">${m.emoji}</div><div class="meal-info"><h4>${m.name}</h4><p>${m.time}</p><div class="rpill r${m.risk}">${m.risk} risk</div></div><div class="meal-cal">${m.cal}</div></div>`).join('');}
 }
-
-/* ── Med grids ── */
-function renderMedGrids(){
-  ['med-home','med-full'].forEach(id=>{
-    document.getElementById(id).innerHTML = state.meds.map(m=>`
-      <div class="med-card ${m.taken?'taken':''}" onclick="toggleMed('${m.id}')">
-        <div class="check">
-          <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="var(--bg)" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-        </div>
-        <h4>${m.name}</h4>
-        <div class="dose">${m.dose}</div>
-        <div class="time">${m.time}</div>
-      </div>`).join('');
-  });
+function rMeds(){['med-h','med-f'].forEach(id=>{document.getElementById(id).innerHTML=st.meds.map(m=>`<div class="med-card ${m.taken?'taken':''}" onclick="togMed('${m.id}')"><div class="mchk"><svg width="9" height="9" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div><h4>${m.name}</h4><div class="dose">${m.dose}</div><div class="mtime">${m.time}</div></div>`).join('');});}
+function togMed(id){const m=st.meds.find(x=>x.id===id);m.taken=!m.taken;rMeds();rBanner();toast(m.taken?`✓ ${m.name} taken`:`${m.name} unmarked`);}
+function rActivity(){
+  const {steps,ex}=st.today;
+  document.getElementById('st-big').textContent=steps.toLocaleString();
+  document.getElementById('st-burn').textContent=Math.round(steps*0.04).toLocaleString()+' kcal burned';
+  document.getElementById('sp2').style.width=Math.min(100,(steps/SG)*100)+'%';
+  document.getElementById('sl2').textContent=`${steps.toLocaleString()} of ${SG.toLocaleString()} steps`;
+  const el=document.getElementById('ex-list'),ee=document.getElementById('ex-empty');
+  if(!ex.length){el.innerHTML='';ee.style.display='block';}
+  else{ee.style.display='none';el.innerHTML=ex.map(e=>`<div class="ex-item"><div><div class="nm">${e.name}</div><div class="mt">${e.dur} · ${e.int}</div></div><div class="cal">−${e.cals} kcal</div></div>`).join('');}
 }
-
-function toggleMed(id){
-  const m = state.meds.find(x=>x.id===id);
-  m.taken=!m.taken;
-  renderMedGrids();
-  showToast(m.taken ? `✓ ${m.name} taken` : `${m.name} unmarked`);
+function updSteps(){const v=parseInt(document.getElementById('st-in').value)||0;st.today.steps=v;st.wsteps[new Date().getDay()]=v;rHome();rActivity();rInsights();rBanner();toast(`Steps updated: ${v.toLocaleString()}`);document.getElementById('st-in').value='';}
+function togVoice(){
+  const b=document.getElementById('vbtn'),l=document.getElementById('vlbl');
+  if(!st.recording){
+    st.recording=true;b.classList.add('rec');l.textContent='Listening… tap to stop';
+    setTimeout(()=>{st.recording=false;b.classList.remove('rec');l.textContent='Tap to describe exercise by voice';
+      const opts=[{name:'Brisk walk',dur:'20 min',int:'Light',cals:80},{name:'Yoga',dur:'30 min',int:'Light',cals:90},{name:'Cycling',dur:'25 min',int:'Moderate',cals:180},{name:'Stretching',dur:'15 min',int:'Light',cals:40},{name:'Swimming',dur:'20 min',int:'Moderate',cals:160}];
+      const e=opts[Math.floor(Math.random()*opts.length)];st.today.ex.push(e);rActivity();toast(`✓ Logged: ${e.name}`);},2500);
+  }else{st.recording=false;b.classList.remove('rec');l.textContent='Tap to describe exercise by voice';}
 }
-
-/* ── Activity ── */
-function renderActivity(){
-  const {steps,exercise} = state.today;
-  document.getElementById('steps-big').textContent = steps.toLocaleString();
-  document.getElementById('act-burned').textContent = Math.round(steps*0.04).toLocaleString()+' kcal burned';
-  document.getElementById('steps-prog2').style.width = Math.min(100,(steps/STEPS_GOAL)*100)+'%';
-  document.getElementById('steps-prog-lbl2').textContent = `${steps.toLocaleString()} of ${STEPS_GOAL.toLocaleString()} steps`;
-  const el = document.getElementById('exercise-list');
-  const em = document.getElementById('exercise-empty');
-  if(!exercise.length){el.innerHTML='';em.style.display='block';}
-  else{
-    em.style.display='none';
-    el.innerHTML = exercise.map(e=>`
-      <div class="exercise-item">
-        <div><div class="name">${e.name}</div><div class="meta">${e.duration} · ${e.intensity}</div></div>
-        <div class="burned">−${e.cals} kcal</div>
-      </div>`).join('');
-  }
+function rInsights(){
+  const w=st.week,f=w.filter(x=>x>0);
+  const avg=f.length?Math.round(f.reduce((a,b)=>a+b,0)/f.length):0;
+  const burn=Math.round(st.wsteps.reduce((a,b)=>a+b,0)*0.04);
+  const net=w.reduce((a,b)=>a+b,0)-burn;
+  const sf=st.wsteps.filter(x=>x>0);const avgs=sf.length?Math.round(sf.reduce((a,b)=>a+b,0)/sf.length):0;
+  document.getElementById('i-avg').textContent=avg.toLocaleString();
+  const ne=document.getElementById('i-net');ne.textContent=(net>=0?'+':'')+Math.round(net).toLocaleString();ne.style.color=net>0?'#a16207':'#15803d';
+  document.getElementById('i-ns').textContent=net>0?'kcal surplus':'kcal deficit';
+  document.getElementById('i-st').textContent=avgs.toLocaleString();
+  const today=new Date().getDay(),max=Math.max(...w,GOAL);
+  document.getElementById('bchart').innerHTML=DAYS.map((_,i)=>{const v=w[(today-6+i+7)%7],d=DAYS[(today-6+i+7)%7];const pct=v?Math.round((v/max)*100):0;return `<div class="bar-row"><span class="bar-day">${d}</span><div class="bar-track"><div class="bar-fill ${v>GOAL?'over':''}" style="width:${pct}%"></div></div><span class="bar-val">${v?v.toLocaleString():'—'}</span></div>`;}).join('');
 }
+function buildAdv(){document.getElementById('adv-list').innerHTML=adv.map(a=>`<div class="adv"><div class="adv-ic">${a.e}</div><div><p>${a.t}</p><div class="tag" style="color:${a.c}">${a.tag}</div></div></div>`).join('');}
+function buildStreak(){const t=new Date().getDay();document.getElementById('streak').innerHTML=Array.from({length:7},(_,i)=>{const d=DAYS[(t-6+i+7)%7],done=i<6;return `<div class="sd ${done?'sd-y':'sd-n'}">${d[0]}</div>`;}).join('');}
+function sw(name,el){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('s-'+name).classList.add('active');if(el)el.classList.add('active');document.querySelector('.screens').scrollTop=0;if(name==='insights')rInsights();if(name==='activity')rActivity();}
 
-function updateSteps(){
-  const v = parseInt(document.getElementById('steps-input').value)||0;
-  state.today.steps = v;
-  state.weekSteps[new Date().getDay()] = v;
-  renderHome();renderActivity();renderInsights();
-  showToast(`Steps updated: ${v.toLocaleString()}`);
-  document.getElementById('steps-input').value='';
-}
-
-function toggleVoice(){
-  const btn = document.getElementById('voice-btn');
-  const lbl = document.getElementById('voice-lbl');
-  if(!state.recording){
-    state.recording=true;
-    btn.classList.add('recording');
-    lbl.textContent='Listening… tap to stop';
-    setTimeout(()=>{
-      state.recording=false;
-      btn.classList.remove('recording');
-      lbl.textContent='Tap to describe exercise by voice';
-      const opts=[
-        {name:'Brisk walk',duration:'20 min',intensity:'Light',cals:80},
-        {name:'Yoga',duration:'30 min',intensity:'Light',cals:90},
-        {name:'Cycling',duration:'25 min',intensity:'Moderate',cals:180},
-        {name:'Stretching',duration:'15 min',intensity:'Light',cals:40},
-        {name:'Swimming',duration:'20 min',intensity:'Moderate',cals:160},
-      ];
-      const ex = opts[Math.floor(Math.random()*opts.length)];
-      state.today.exercise.push(ex);
-      renderActivity();
-      showToast(`✓ Logged: ${ex.name}`);
-    },2500);
-  } else {
-    state.recording=false;
-    btn.classList.remove('recording');
-    lbl.textContent='Tap to describe exercise by voice';
-  }
-}
-
-/* ── Insights ── */
-function renderInsights(){
-  const w = state.week;
-  const filled = w.filter(x=>x>0);
-  const avg = filled.length ? Math.round(filled.reduce((a,b)=>a+b,0)/filled.length) : 0;
-  const totalBurned = Math.round(state.weekSteps.reduce((a,b)=>a+b,0)*0.04);
-  const net = w.reduce((a,b)=>a+b,0) - totalBurned;
-  const avgS = Math.round(state.weekSteps.filter(x=>x>0).reduce((a,b)=>a+b,0) / (state.weekSteps.filter(x=>x>0).length||1));
-  document.getElementById('ins-avg').textContent = avg.toLocaleString();
-  const netEl = document.getElementById('ins-net');
-  netEl.textContent = (net>=0?'+':'')+Math.round(net).toLocaleString();
-  netEl.style.color = net>0?'var(--amber)':'var(--green)';
-  document.getElementById('ins-net-sub').textContent = net>0?'kcal surplus':'kcal deficit';
-  document.getElementById('ins-steps').textContent = avgS.toLocaleString();
-  const today = new Date().getDay();
-  const max = Math.max(...w, GOAL);
-  document.getElementById('bar-chart').innerHTML = DAYS_SHORT.map((_,i)=>{
-    const v = w[(today-6+i+7)%7];
-    const d = DAYS_SHORT[(today-6+i+7)%7];
-    const pct = v ? Math.round((v/max)*100) : 0;
-    return `<div class="bar-row">
-      <span class="bar-day">${d}</span>
-      <div class="bar-track"><div class="bar-fill ${v>GOAL?'over':''}" style="width:${pct}%"></div></div>
-      <span class="bar-val">${v?v.toLocaleString():'—'}</span>
-    </div>`;
-  }).join('');
-}
-
-function buildAdvice(){
-  document.getElementById('advice-list').innerHTML = advice.map(a=>`
-    <div class="advice-item">
-      <div class="advice-icon">${a.e}</div>
-      <div><p>${a.t}</p><div class="tag" style="color:${a.col}">${a.tag}</div></div>
-    </div>`).join('');
-}
-
-function buildStreakDots(){
-  const today = new Date().getDay();
-  document.getElementById('streak-row').innerHTML = Array.from({length:7},(_,i)=>{
-    const d = DAYS_SHORT[(today-6+i+7)%7];
-    const done = i<6;
-    return `<div class="streak-dot ${done?'streak-done':'streak-miss'}">${d[0]}</div>`;
-  }).join('');
-}
-
-/* ── Food modal ── */
 function openModal(){
   document.getElementById('overlay').classList.add('open');
   document.getElementById('ai-result').classList.remove('show');
   document.getElementById('preview').style.display='none';
   document.getElementById('thinking').style.display='none';
   document.getElementById('log-btn').style.display='none';
-  document.getElementById('file-input').value='';
-  state.pending=null;
+  document.getElementById('file-input').value='';st.pending=null;
 }
-
 function closeModal(){document.getElementById('overlay').classList.remove('open');}
-
 document.getElementById('overlay').addEventListener('click',e=>{if(e.target===document.getElementById('overlay'))closeModal();});
-
-function handleImage(e){
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = document.getElementById('preview');
-    img.src = ev.target.result;
-    img.style.display='block';
-    analyseFood(ev.target.result);
-  };
-  reader.readAsDataURL(file);
-}
-
+function handleImage(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=ev=>{const img=document.getElementById('preview');img.src=ev.target.result;img.style.display='block';analyseFood(ev.target.result);};r.readAsDataURL(file);}
 async function analyseFood(imgData){
   document.getElementById('thinking').style.display='block';
   document.getElementById('ai-result').classList.remove('show');
   document.getElementById('log-btn').style.display='none';
   try{
-    const res = await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',
-        max_tokens:1000,
-        system:`You are a nutrition expert. Analyse food images and return ONLY valid JSON with no markdown or backticks. Fields: name (string), emoji (single emoji), calories (integer), carbs (integer grams), protein (integer grams), fat (integer grams), sodium (integer mg), saturated_fat (number 1dp grams), risk ("Low"|"Medium"|"High"), risk_reason (string max 90 chars specific to high blood pressure and high cholesterol). Flag: sodium>600mg is high for BP; saturated_fat>5g raises LDL. Use realistic commercial portion estimates.`,
-        messages:[{role:'user',content:[
-          {type:'image',source:{type:'base64',media_type:'image/jpeg',data:imgData.split(',')[1]}},
-          {type:'text',text:'Analyse this food. Return only JSON.'}
-        ]}]
-      })
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:`You are a nutrition expert. Analyse food images and return ONLY valid JSON with no markdown or backticks. Fields: name (string), emoji (single emoji), calories (integer), carbs (integer grams), protein (integer grams), fat (integer grams), sodium (integer mg), saturated_fat (number 1dp grams), risk ("Low"|"Medium"|"High"), risk_reason (string max 90 chars specific to high blood pressure and high cholesterol). Sodium>600mg is high for BP; saturated_fat>5g raises LDL. Use realistic commercial portion estimates.`,
+        messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:imgData.split(',')[1]}},{type:'text',text:'Analyse this food. Return only JSON.'}]}]})
     });
-    const data = await res.json();
-    const raw = data.content.map(x=>x.text||'').join('').replace(/```json|```/g,'').trim();
+    const data=await res.json();
+    const raw=data.content.map(x=>x.text||'').join('').replace(/```json|```/g,'').trim();
     showResult(JSON.parse(raw));
-  }catch(_){
-    showResult({name:'Mixed meal',emoji:'🍽️',calories:450,carbs:52,protein:22,fat:18,sodium:650,saturated_fat:5.5,risk:'Medium',risk_reason:'Moderate sodium — monitor for BP; check saturated fat.'});
-  }
+  }catch(_){showResult({name:'Mixed meal',emoji:'🍽️',calories:450,carbs:52,protein:22,fat:18,sodium:650,saturated_fat:5.5,risk:'Medium',risk_reason:'Moderate sodium — monitor for BP; check saturated fat.'});}
 }
-
 function showResult(d){
   document.getElementById('thinking').style.display='none';
-  document.getElementById('r-name').textContent = d.emoji+' '+d.name;
-  document.getElementById('r-cal').textContent = d.calories+' kcal';
-  document.getElementById('r-carb').textContent = d.carbs+'g';
-  document.getElementById('r-prot').textContent = d.protein+'g';
-  document.getElementById('r-fat').textContent = d.fat+'g';
-  document.getElementById('r-sod').textContent = d.sodium+'mg';
-  document.getElementById('r-satfat').textContent = d.saturated_fat+'g';
-  const rb = document.getElementById('r-risk');
-  const cols = {Low:'var(--success-bg)',Medium:'var(--warn-bg)',High:'var(--danger-bg)'};
-  const tcols = {Low:'var(--green)',Medium:'var(--amber)',High:'var(--red)'};
-  const borders = {Low:'var(--success-border)',Medium:'var(--warn-border)',High:'var(--danger-border)'};
-  rb.style.background = cols[d.risk];
-  rb.style.border = `1px solid ${borders[d.risk]}`;
-  rb.style.color = tcols[d.risk];
-  let warn = d.sodium>600?' ⚠ High sodium — may raise BP.':'';
-  if(d.saturated_fat>5) warn += ' Saturated fat — monitor LDL.';
-  rb.textContent = `${d.risk} risk · ${d.risk_reason}${warn}`;
+  document.getElementById('r-name').textContent=d.emoji+' '+d.name;
+  document.getElementById('r-cal').textContent=d.calories+' kcal';
+  document.getElementById('r-carb').textContent=d.carbs+'g';
+  document.getElementById('r-prot').textContent=d.protein+'g';
+  document.getElementById('r-fat').textContent=d.fat+'g';
+  document.getElementById('r-sod').textContent=d.sodium+'mg';
+  document.getElementById('r-satfat').textContent=d.saturated_fat+'g';
+  const rb=document.getElementById('r-risk');
+  const cols={Low:'rgba(21,128,61,.08)',Medium:'rgba(161,98,7,.08)',High:'rgba(185,28,28,.08)'};
+  const tc={Low:'#15803d',Medium:'#a16207',High:'#b91c1c'};
+  rb.style.background=cols[d.risk];rb.style.border='1px solid '+tc[d.risk]+'33';rb.style.color=tc[d.risk];
+  let warn=d.sodium>600?' ⚠ High sodium — may raise BP.':'';if(d.saturated_fat>5)warn+=' Saturated fat — monitor LDL.';
+  rb.textContent=`${d.risk} risk · ${d.risk_reason}${warn}`;
   document.getElementById('ai-result').classList.add('show');
   document.getElementById('log-btn').style.display='block';
-  state.pending = {
-    name:d.name, emoji:d.emoji, cal:d.calories,
-    carbs:d.carbs, prot:d.protein, fat:d.fat,
-    risk:d.risk,
-    time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
-  };
+  st.pending={name:d.name,emoji:d.emoji,cal:d.calories,carbs:d.carbs,prot:d.protein,fat:d.fat,risk:d.risk,time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 }
-
-function logMeal(){
-  if(!state.pending) return;
-  const m = state.pending;
-  state.today.cal += m.cal;
-  state.today.carbs += m.carbs;
-  state.today.prot += m.prot;
-  state.today.fat += m.fat;
-  state.today.meals.push(m);
-  state.week[new Date().getDay()] = state.today.cal;
-  renderHome();renderInsights();
-  closeModal();
-  showToast(`✓ ${m.name} — ${m.cal} kcal logged`);
-}
-
-/* ── Navigation ── */
-function switchTab(name,el){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('screen-'+name).classList.add('active');
-  el.classList.add('active');
-  document.querySelector('.screens').scrollTop=0;
-  if(name==='insights') renderInsights();
-  if(name==='activity') renderActivity();
-}
-
-/* ── Toast ── */
-function showToast(msg){
-  const t = document.getElementById('toast');
-  t.textContent=msg;
-  t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2800);
-}
-
+function logMeal(){if(!st.pending)return;const m=st.pending;st.today.cal+=m.cal;st.today.carbs+=m.carbs;st.today.prot+=m.prot;st.today.fat+=m.fat;st.today.meals.push(m);st.week[new Date().getDay()]=st.today.cal;rHome();rInsights();rBanner();closeModal();toast(`✓ ${m.name} — ${m.cal} kcal logged`);}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
 init();
 </script>
 </body>
